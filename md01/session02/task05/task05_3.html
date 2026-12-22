@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 5: Bài tập về các thẻ table và form (3)</title>
+</head>
+
+<body>
+  <h3>Bài 5_3: Form Mua Xe</h3>
+  <form action="#" method="post">
+    <p>
+      <label for="name">Họ và tên:</label>
+      <input type="text" id="name" name="name" required>
+    </p>
+    <p>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+    </p>
+    <p>
+      <label for="phone">Số điện thoại:</label>
+      <input type="tel" id="phone" name="phone" required>
+    </p>
+    <p>
+      <label for="car">Chọn mẫu xe:</label>
+      <select id="car" name="car">
+        <option value="model1">Mẫu 1</option>
+        <option value="model2">Mẫu 2</option>
+        <option value="model3">Mẫu 3</option>
+      </select>
+    </p>
+    <p>
+      <label for="color">Chọn màu sắc:</label>
+      <select id="color" name="color">
+        <option value="red">Đỏ</option>
+        <option value="black">Đen</option>
+        <option value="white">Trắng</option>
+        <option value="blue">Xanh dương</option>
+      </select>
+    </p>
+    <p>
+      <label for="quantity">Số lượng:</label>
+      <input type="number" id="quantity" name="quantity" min="1" required>
+    </p>
+    <p>
+      <label for="delivery-date">Ngày giao xe:</label>
+      <input type="date" id="delivery-date" name="deliveryDate" required>
+    </p>
+    <p>
+      <button type="submit">Đặt mua</button>
+    </p>
+  </form>
+</body>
+
+</html>
