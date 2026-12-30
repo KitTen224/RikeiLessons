@@ -340,15 +340,82 @@
 
     .module-body {
       padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .session-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .session-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      transition: background-color 0.15s;
+    }
+
+    .session-toggle:hover {
+      background: rgba(17, 24, 39, 0.04);
+    }
+
+    .session-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .session-heading {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .session-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--ink-muted);
-      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .session-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .session-block.collapsed .session-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .session-content {
+      padding: 4px 16px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .session-block.collapsed .session-content {
+      display: none;
     }
 
     /* Task grid */
@@ -356,6 +423,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 14px;
+      padding-top: 12px;
     }
 
     .task-card {
@@ -671,11 +739,11 @@
           <div class="stat-label">Modules</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">4</div>
+          <div class="stat-value">5</div>
           <div class="stat-label">Sessions</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">30</div>
+          <div class="stat-value">36</div>
           <div class="stat-label">Bài tập</div>
         </div>
       </div>
@@ -934,6 +1002,47 @@
                 tags: ["CSS", ":hover", "<button>"]
               }
             ]
+          },
+          {
+            name: "Session 05 — CSS3 Effects & Position",
+            tasks: [
+              {
+                num: "Bài 1",
+                title: "Làm quen với Border trong CSS",
+                path: "./md01/session05/task01/task01.html",
+                tags: ["CSS", "border", "dotted", "double", "groove"]
+              },
+              {
+                num: "Bài 2",
+                title: "Bài tập về pseudo class :hover",
+                path: "./md01/session05/task02/task02.html",
+                tags: ["CSS", ":hover", "<ul>", "<li>"]
+              },
+              {
+                num: "Bài 3",
+                title: "Bài tập về pseudo class :active",
+                path: "./md01/session05/task03/task03.html",
+                tags: ["CSS", ":active", "<button>"]
+              },
+              {
+                num: "Bài 4",
+                title: "Làm quen với thuộc tính transform",
+                path: "./md01/session05/task04/task04.html",
+                tags: ["CSS", "transform", "rotate"]
+              },
+              {
+                num: "Bài 5",
+                title: "CSS3 Mini Components & Effects",
+                path: "./md01/session05/task05/task05.html",
+                tags: ["CSS3", "transition", "transform", "box-shadow"]
+              },
+              {
+                num: "Bài 6",
+                title: "CSS Position Properties",
+                path: "./md01/session05/task06/task06.html",
+                tags: ["position", "relative", "absolute", "overlay"]
+              }
+            ]
           }
         ]
       },
@@ -992,6 +1101,16 @@
     let currentQuery = "";
     let activeModalPath = "";
     let activeSourceText = "";
+    const collapsedSessions = new Set();
+
+    // Mặc định thu gọn các session cũ, giữ session mới nhất mở
+    modules.forEach((mod) => {
+      mod.sessions.forEach((session, idx) => {
+        if (idx < mod.sessions.length - 1) {
+          collapsedSessions.add(`${mod.code}::${session.name}`);
+        }
+      });
+    });
 
     function escapeHtml(text) {
       const div = document.createElement("div");
@@ -1137,10 +1256,23 @@
                 })
                 .join("");
 
+              const sessionKey = `${mod.code}::${session.name}`;
+              const isCollapsed = !query && collapsedSessions.has(sessionKey);
+
               return `
-                <div class="session-block">
-                  <div class="session-heading">${escapeHtml(session.name)}</div>
-                  <div class="task-grid">${tasksHtml}</div>
+                <div class="session-block ${isCollapsed ? "collapsed" : ""}">
+                  <button class="session-toggle" type="button" data-session-key="${escapeHtml(sessionKey)}" aria-expanded="${!isCollapsed}">
+                    <span class="session-toggle-left">
+                      <span class="session-heading">${escapeHtml(session.name)}</span>
+                      <span class="session-count">${session.tasks.length} bài</span>
+                    </span>
+                    <svg class="session-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div class="session-content">
+                    <div class="task-grid">${tasksHtml}</div>
+                  </div>
                 </div>
               `;
             })
@@ -1182,6 +1314,17 @@
     });
 
     moduleListEl.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("[data-session-key]");
+      if (toggleBtn) {
+        const key = toggleBtn.dataset.sessionKey;
+        if (collapsedSessions.has(key)) {
+          collapsedSessions.delete(key);
+        } else {
+          collapsedSessions.add(key);
+        }
+        render();
+        return;
+      }
       const btn = e.target.closest("[data-task-path]");
       if (!btn) return;
       openModal(btn.dataset.taskTitle, btn.dataset.taskPath, btn.dataset.modalMode);

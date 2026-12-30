@@ -1,0 +1,16 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 40px;
+}
+
+.border-btn {
+  font-size: 20px;
+  padding: 6px 14px;
+  background-color: #f0f0f0;
+  color: #111111;
+  cursor: pointer;
+  border-top: 4px solid red;
+  border-right: 6px dotted blue;
+  border-bottom: 6px double green;
+  border-left: 10px groove purple;
+}

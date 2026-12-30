@@ -1,0 +1,25 @@
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 24px;
+}
+
+.hover-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 480px;
+}
+
+.hover-list li {
+  background-color: #b5b5b5;
+  color: #ffffff;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.hover-list li:hover {
+  background-color: #555555;
+}

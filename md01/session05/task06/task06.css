@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f1f5f9;
+  padding: 36px 24px;
+  color: #111827;
+}
+
+.cards-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* Card 1: News Card */
+.news-card {
+  width: 340px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.news-media {
+  position: relative;
+  height: 220px;
+}
+
+.news-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-views {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.eye-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f97316;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.news-body {
+  padding: 16px;
+}
+
+.news-body h2 {
+  font-size: 20px;
+  line-height: 1.4;
+  color: #1f2937;
+}
+
+/* Card 2: Automotive Card */
+.auto-card {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auto-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.auto-tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #c81e1e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 5px;
+}
+
+.auto-rail {
+  position: absolute;
+  top: 66px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rail-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.8);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.rail-active {
+  background-color: #c81e1e;
+  border-color: #c81e1e;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.rail-line {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.auto-content {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+}
+
+.auto-content h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.auto-content p {
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+/* Card 3: Rikkei Latest Thinking Card */
+.rikkei-card {
+  position: relative;
+  width: 300px;
+  height: 500px;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.rikkei-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 40%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.rikkei-content {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+}
+
+.rikkei-content h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.rikkei-content p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e5e7eb;
+  margin-bottom: 18px;
+}
+
+.explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.arrow-circle {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+}

@@ -1,0 +1,80 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 40px;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.effects-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.box {
+  width: 220px;
+  height: 150px;
+  background-color: #6b7280;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+/* 01. Fade in */
+.fade-in {
+  opacity: 0.45;
+}
+
+.fade-in:hover {
+  opacity: 1;
+}
+
+/* 02. Change color */
+.change-color:hover {
+  background-color: #3b82f6;
+}
+
+/* 03. Grow */
+.grow:hover {
+  transform: scale(1.18);
+}
+
+/* 04. Shrink */
+.shrink:hover {
+  transform: scale(0.84);
+}
+
+/* 05. Rotate */
+.rotate:hover {
+  transform: rotate(-25deg);
+}
+
+/* 06. Square to Circle */
+.square-to-circle:hover {
+  border-radius: 50%;
+}
+
+/* 07. Inset Border */
+.inset-border:hover {
+  box-shadow: inset 0 0 0 20px #2563eb;
+}

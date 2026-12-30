@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 6: CSS Position Properties</title>
+  <link rel="stylesheet" href="task06.css">
+</head>
+
+<body>
+  <div class="cards-wrap">
+    <!-- Card 1 (01.png) -->
+    <article class="news-card">
+      <div class="news-media">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&h=350&fit=crop" alt="Tin tức giải trí">
+        <div class="news-views">
+          <span class="eye-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+          <span>79.174 lượt xem</span>
+        </div>
+      </div>
+      <div class="news-body">
+        <h2>Sao Việt 14/8: Hoài Lâm xuất hiện tỉnh táo, cười rạng rỡ bên bạn gái</h2>
+      </div>
+    </article>
+
+    <!-- Card 2 (02.jpg) -->
+    <article class="auto-card">
+      <img class="bg-img" src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=500&h=500&fit=crop" alt="Car Repairing Tracking">
+      <div class="auto-overlay"></div>
+      <span class="auto-tag">AUTOMOTIVE</span>
+      <div class="auto-rail" aria-hidden="true">
+        <div class="rail-box rail-active">&#9881;</div>
+        <div class="rail-line"></div>
+        <div class="rail-box">A</div>
+        <div class="rail-line"></div>
+        <div class="rail-box">B</div>
+      </div>
+      <div class="auto-content">
+        <h2>Car Repairing Tracking</h2>
+        <p>All Platform</p>
+      </div>
+    </article>
+
+    <!-- Card 3 (03.jpg) -->
+    <article class="rikkei-card">
+      <img class="bg-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=450&h=750&fit=crop" alt="Latest Thinking">
+      <div class="rikkei-overlay"></div>
+      <div class="rikkei-content">
+        <h2>Latest Thinking</h2>
+        <p>Equip yourself with Rikkeisoft latest knowledge.</p>
+        <a href="#" class="explore-link">
+          <span>Explore</span>
+          <span class="arrow-circle">&rsaquo;</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</body>
+
+</html>
